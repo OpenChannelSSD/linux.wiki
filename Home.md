@@ -14,7 +14,7 @@ Configure it to at least include
 ## Initialize using null_blk driver
 Instantiate the module with the following parameters
 
-`null_blk.queue_mode=4 null_blk.gb=4 null_blk.nr_devices=1 null_blk.lightnvm_num_channels=1`
+`queue_mode=4 gb=4 nr_devices=1 lightnvm_num_channels=1`
 
 That will instantiate the LightNVM driver with a 4GB SSD, with a single channel. You can see that it was instantiated by checking the kernel log. 
 

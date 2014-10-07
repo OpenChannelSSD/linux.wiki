@@ -33,7 +33,7 @@ where the output should be similar to
     [    0.364665] lightnvm: allocated 131072 physical pages (524288 KB)
     [    0.365740]  nullb0: unknown partition table`
 
-## Instantiate using NVMe using QEMU
+## Instantiate NVMe driver using QEMU
 
 If you have a LightNVM-compatible device, simply plug it in and it should be found. If you don't, then you can use the LightNVM-enabled QEMU branch to prototype with.
 
@@ -59,10 +59,10 @@ Create an empty file to hold your NVMe device.
 
 this creates a zeroed 1GB file called "blknvme". From there, you can boot your favorite Linux image with 
 
-    qemu-system-x86_64 -m 4G -smp 1,cores=4 --enable-kvm -hda YourLinuxVMFile -append "root=/dev/sda1"
+    qemu-system-x86_64 -m 4G -smp 1,cores=4 --enable-kvm 
+    -hda YourLinuxVMFile -append "root=/dev/sda1"
     -kernel "/home/foobar/git/linux/arch/x86_64/boot/bzImage"
     -drive file=blknvme,if=none,id=mynvme
     -device nvme,drive=mynvme,serial=deadbeef,namespaces=1,lver=1,lchannels=1,nlbaf=5,lba_index=3,mdts=10
-
 
 Where you replace YourLinuxVMFile with your preinstalled linux virtual machine. LightNVM is enabled with lver=1. The number of LightNVM channels is set to one, and the last part defines the page size to be 4K.

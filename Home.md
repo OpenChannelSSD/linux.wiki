@@ -7,9 +7,9 @@ Checkout the Linux kernel
 
 Configure it to at least include 
 
-`CONFIG_LIGHTNVM`
-`CONFIG_BLK_DEV_NULL_BLK`
-`CONFIG_BLK_DEV_NVME`
+    CONFIG_LIGHTNVM=y
+    CONFIG_BLK_DEV_NULL_BLK=m
+    CONFIG_BLK_DEV_NVME=m
 
 ## Initialize using null_blk driver
 Instantiate the module with the following parameters

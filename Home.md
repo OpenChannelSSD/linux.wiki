@@ -14,7 +14,7 @@ Configure it to at least include
 ## Initialize using null_blk driver
 Instantiate the module with the following parameters
 
-`queue_mode=2 gb=4 nr_devices=1 lightnvm_enable=1 lightnvm_num_channels=1`
+`queue_mode=2 gb=4 nr_devices=1 lightnvm_enable=1 lightnvm_num_channels=1 bs=4096`
 
 That will instantiate the LightNVM driver with a 4GB SSD, with a single channel. You can see that it was instantiated by checking the kernel log. 
 
@@ -37,7 +37,7 @@ where the output should be similar to
 
 If you have a LightNVM-compatible device, simply plug it in and it should be found. If you don't, then you can use the LightNVM-enabled QEMU branch to prototype with.
 
-It's based on top of Keith Busch's qemu-nvme branch that implements a NVMe compatible device.
+It's based on top of Keith Busch's qemu-nvme branch that implements an NVMe compatible device.
 
 ### QEMU Installation
 
@@ -65,4 +65,4 @@ this creates a zeroed 1GB file called "blknvme". From there, you can boot your f
     -drive file=blknvme,if=none,id=mynvme
     -device nvme,drive=mynvme,serial=deadbeef,namespaces=1,lver=1,lchannels=1,nlbaf=5,lba_index=3,mdts=10
 
-Where you replace YourLinuxVMFile with your preinstalled linux virtual machine. LightNVM is enabled with lver=1. The number of LightNVM channels is set to one, and the last part defines the page size to be 4K.
+Where you replace YourLinuxVMFile with your preinstalled Linux virtual machine. LightNVM is enabled with lver=1. The number of LightNVM channels is set to one, and the last part defines the page size to be 4K.

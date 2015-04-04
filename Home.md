@@ -7,8 +7,12 @@ Check out the Linux kernel
 
 Configure it to at least include 
 
-    CONFIG_LIGHTNVM=y
+    CONFIG_BLK_DEV_NVM=y
+    CONFIG_NVM=y
+    CONFIG_NVM_RRPC=y
+    # For null_blk support
     CONFIG_BLK_DEV_NULL_BLK=m
+    # For NVMe support
     CONFIG_BLK_DEV_NVME=m
 
 ## Initialize using null_blk driver
@@ -41,7 +45,7 @@ It's based on top of Keith Busch's qemu-nvme branch that implements an NVMe comp
 
 ### QEMU Installation
 
-Get the source from
+Clone the qemu source from
 
     git clone https://github.com/OpenChannelSSD/qemu-nvme.git
 

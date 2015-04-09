@@ -14,7 +14,7 @@ mytarget is the /dev/name that is being exported.
 
 After successfully registering the target. You may issue reads and writes to /dev/mytarget.
 
-## Requirements
+# Requirements
 
 Check out the Linux kernel
 
@@ -30,7 +30,7 @@ Configure it to at least include
     # For NVMe support
     CONFIG_BLK_DEV_NVME=m
 
-## Initialize using null_blk driver
+# Initialize using null_blk driver
 Instantiate the module with the following parameters
 
 `queue_mode=2 gb=4 nr_devices=1 lightnvm_enable=1 lightnvm_num_channels=1 bs=4096`
@@ -52,13 +52,13 @@ where the output should be similar to
     [    0.364665] lightnvm: allocated 131072 physical pages (524288 KB)
     [    0.365740]  nullb0: unknown partition table`
 
-## Instantiate NVMe driver using QEMU
+# Instantiate NVMe driver using QEMU
 
 If you have a LightNVM-compatible device, simply plug it in and it should be found. If you don't, then you can use the LightNVM-enabled QEMU branch to prototype with.
 
 It's based on top of Keith Busch's qemu-nvme branch that implements an NVMe compatible device.
 
-### QEMU Installation
+## QEMU Installation
 
 Clone the qemu source from
 
@@ -70,7 +70,7 @@ and configure the QEMU source with
 
 then make and install 
 
-### Configure QEMU
+## Configure QEMU
 
 Create an empty file to hold your NVMe device. 
 
@@ -85,3 +85,12 @@ this creates a zeroed 1GB file called "blknvme". From there, you can boot your f
     -device nvme,drive=mynvme,serial=deadbeef,namespaces=1,lver=1,lchannels=1,nlbaf=5,lba_index=3,mdts=10
 
 Where you replace YourLinuxVMFile with your preinstalled Linux virtual machine. LightNVM is enabled with lver=1. The number of LightNVM channels is set to one, and the last part defines the page size to be 4K.
+
+# Common Problems
+
+## Kernel panic on boot using NVMe
+
+ 1. Zero out your nvme backend file.
+    dd if=/dev/zero of=backend_file bs=1M count=X
+
+ 2. Remember to upgrade the qemu-nvme branch as well. The linux and qemu-nvme repos follows each other.

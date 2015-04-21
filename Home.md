@@ -1,12 +1,26 @@
+# Requirements
+
+Check out the Linux kernel
+`git clone https://github.com/OpenChannelSSD/linux.git`
+
+Configure it to at least include 
+    
+    CONFIG_NVM=y
+    CONFIG_NVM_RRPC=y
+    # For null_blk support
+    CONFIG_BLK_DEV_NULL_BLK=m
+    # For NVMe support
+    CONFIG_BLK_DEV_NVME=m
+
 # How to use
 
-Open-Channel SSDs require support in the kernel. As the code is still to be sent upstream, a modified kernel must be used that implements the support. To compile the necessary modules. See the requirements section.
+Open-Channel SSDs require support in the kernel. As the code is in the process of being upstreamed ([lkml](https://lkml.org/lkml/2015/4/15/235)), a modified kernel implementing this support must be used. In order to compile the necessary modules see the requirements section.
 
-After the modified kernel is booted, and either NVMe module or null_blk module is used. Use the following command to initialize a target (FTL) on top of a open-channel compatible device.
+After the modified kernel is booted and either NVMe module or null_blk module is used, use the following command to initialize a target (FTL) on top of a open-channel compatible device.
 
     echo "rrpc mytarget 0:0" > /sys/block/[nvmeXnY|nullbX]/nvm/register
 
-rrpc is the targetname. rrpc is the default FTL in the kernel. Unless you're implementing your own target, use this. 
+rrpc is the target name, and it is the default FTL in the kernel. Unless you're implementing your own target, use this. 
 
 mytarget is the /dev/name that is being exported.
 
@@ -14,21 +28,7 @@ mytarget is the /dev/name that is being exported.
 
 After successfully registering the target. You may issue reads and writes to /dev/mytarget.
 
-# Requirements
 
-Check out the Linux kernel
-
-`git clone https://github.com/OpenChannelSSD/linux.git`
-
-Configure it to at least include 
-
-    CONFIG_BLK_DEV_NVM=y
-    CONFIG_NVM=y
-    CONFIG_NVM_RRPC=y
-    # For null_blk support
-    CONFIG_BLK_DEV_NULL_BLK=m
-    # For NVMe support
-    CONFIG_BLK_DEV_NVME=m
 
 # Initialize using null_blk driver
 Instantiate the module with the following parameters
@@ -50,7 +50,7 @@ where the output should be similar to
     [    0.363081] lightnvm: target sector size=4096
     [    0.363779] lightnvm: disk flash size=4096 map size=4096
     [    0.364665] lightnvm: allocated 131072 physical pages (524288 KB)
-    [    0.365740]  nullb0: unknown partition table`
+    [    0.365740]  nullb0: unknown partition table
 
 # Instantiate NVMe driver using QEMU
 
@@ -85,6 +85,17 @@ this creates a zeroed 1GB file called "blknvme". From there, you can boot your f
     -device nvme,drive=mynvme,serial=deadbeef,namespaces=1,lver=1,lchannels=1,nlbaf=5,lba_index=3,mdts=10
 
 Where you replace YourLinuxVMFile with your preinstalled Linux virtual machine. LightNVM is enabled with lver=1. The number of LightNVM channels is set to one, and the last part defines the page size to be 4K.
+
+QEMU support the following LightNVM-specific parameters:
+
+    - lver=<int>       : version of the LightNVM standard to use, Default:1
+    - ltype=<nvmtype>  : Whether device is block- or byte addressable, Default:0 (block)
+    - lchannels=<int>    : Number of channels per namespace, Default: 4
+    - lreadl2ptbl=<int>  : Load logical to physical table. 1: yes, 0: no. Default: 1
+    - lbbtable=<file>    : Load bad block table from file destination (Provide path to file. If no file is provided a bad block table will be generation. Look at lbbfrequency. Default: Null (no file).
+    - lbbfrequency:<int> : Bad block frequency for generating bad block table. If no frequency is provided LNVM_DEFAULT_BB_FREQ will be used.
+
+The list of LightNVM parameters in QEMU can be found in `$QUEMU_DIR/hw/block/nvme.c` under the _Advanced optional options_ comment.
 
 # Common Problems
 

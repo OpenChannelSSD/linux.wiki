@@ -22,7 +22,7 @@ After the modified kernel is booted and either NVMe module or null_blk module is
 
 rrpc is the target name, and it is the default FTL in the kernel. Unless you're implementing your own target, use this. 
 
-mytarget is the /dev/name that is being exported.
+mytarget is the /dev/mytarget that is being exported.
 
 0:0 is start channel : end channel. This is a range of how many channels of the attached open-channel SSD device that should be allocated to the target. 
 
@@ -33,7 +33,7 @@ After successfully registering the target. You may issue reads and writes to /de
 # Initialize using null_blk driver
 Instantiate the module with the following parameters
 
-`queue_mode=2 gb=4 nr_devices=1 lightnvm_enable=1 lightnvm_num_channels=1 bs=4096`
+`queue_mode=2 gb=4 nr_devices=1 nvm_enable=1 nvm_num_channels=1`
 
 That will instantiate the LightNVM driver with a 4GB SSD, with a single channel. You can see that it was instantiated by checking the kernel log. 
 
@@ -41,16 +41,15 @@ That will instantiate the LightNVM driver with a 4GB SSD, with a single channel.
 
 where the output should be similar to
 
-    [    0.359255] lightnvm: pools: 1
-    [    0.359773] lightnvm: blocks: 512
-    [    0.360364] lightnvm: pages per block: 256
-    [    0.361037] lightnvm: append points: 1
-    [    0.361663] lightnvm: append points per pool: 1
-    [    0.362423] lightnvm: timings: 25/500/1500
-    [    0.363081] lightnvm: target sector size=4096
-    [    0.363779] lightnvm: disk flash size=4096 map size=4096
-    [    0.364665] lightnvm: allocated 131072 physical pages (524288 KB)
-    [    0.365740]  nullb0: unknown partition table
+    [    0.359255] nvm: pools: 1
+    [    0.359773] nvm: blocks: 512
+    [    0.360364] nvm: pages per block: 256
+    [    0.361037] nvm: append points: 1
+    [    0.361663] nvm: append points per pool: 1
+    [    0.362423] nvm: timings: 25/500/1500
+    [    0.363081] nvm: target sector size=4096
+    [    0.363779] nvm: disk flash size=4096 map size=4096
+    [    0.364665] nvm: allocated 131072 physical pages (524288 KB)
 
 # Instantiate NVMe driver using QEMU
 

@@ -18,17 +18,15 @@ Open-Channel SSDs require support in the kernel. As the code is in the process o
 
 After the modified kernel is booted and either NVMe module or null_blk module is used, use the following command to initialize a target (FTL) on top of a open-channel compatible device.
 
-    echo "rrpc mytarget 0:0" > /sys/block/[nvmeXnY|nullbX]/nvm/register
+    echo "rrpc mytarget 0:0" > /sys/block/[nvmeXnY|nullbX]/nvm/configure
 
-rrpc is the target name, and it is the default FTL in the kernel. Unless you're implementing your own target, use this. 
+rrpc is the target type, and is the default FTL in the kernel. Unless you're implementing your own target, use this. 
 
-mytarget is the /dev/mytarget that is being exported.
+mytarget is the /dev/mytarget that is being exported. 
 
 0:0 is start channel : end channel. This is a range of how many channels of the attached open-channel SSD device that should be allocated to the target. 
 
 After successfully registering the target. You may issue reads and writes to /dev/mytarget.
-
-
 
 # Initialize using null_blk driver
 Instantiate the module with the following parameters

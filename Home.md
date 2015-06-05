@@ -18,7 +18,7 @@ Open-Channel SSDs require support in the kernel. As the code is in the process o
 
 After the modified kernel is booted and either NVMe module or null_blk module is used, use the following command to initialize a target (FTL) on top of a open-channel compatible device.
 
-    echo "rrpc mytarget 0:0" > /sys/block/[nvmeXnY|nullbX]/nvm/configure
+    echo "rrpc mytarget 0:0" > /sys/block/[nvmeXnY|nullbX]/lightnvm/configure
 
 rrpc is the target type, and is the default FTL in the kernel. Unless you're implementing your own target, use this. 
 
@@ -35,7 +35,7 @@ Instantiate the module with the following parameters
 
 That will instantiate the LightNVM driver with a 4GB SSD, with a single channel. You can see that it was instantiated by checking the kernel log. 
 
-`dmesg |grep lightnvm`
+`dmesg |grep nvm`
 
 where the output should be similar to
 

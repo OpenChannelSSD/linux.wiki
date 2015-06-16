@@ -101,4 +101,4 @@ The list of LightNVM parameters in QEMU can be found in `$QUEMU_DIR/hw/block/nvm
  1. Zero out your nvme backend file.
     dd if=/dev/zero of=backend_file bs=1M count=X
 
- 2. Remember to upgrade the qemu-nvme branch as well. The linux and qemu-nvme repos follows each other.
+ 2. Remember to upgrade the qemu-nvme branch as well. The linux and qemu-nvme repos follow each other.

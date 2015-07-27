@@ -6,7 +6,10 @@ Check out the Linux kernel
 Configure it to at least include 
     
     CONFIG_NVM=y
+    # Hybrid target support (required to expose a block device)
     CONFIG_NVM_RRPC=y
+    # Hybrid block manager support (required)
+    CONFIG_NVM_BM_HB=y
     # For null_blk support
     CONFIG_BLK_DEV_NULL_BLK=m
     # For NVMe support
@@ -14,19 +17,37 @@ Configure it to at least include
 
 # How to use
 
-Open-Channel SSDs require support in the kernel. As the code is in the process of being upstreamed ([lkml](https://lkml.org/lkml/2015/4/15/235)), a modified kernel implementing this support must be used. In order to compile the necessary modules see the requirements section.
+Open-Channel SSDs require support in the kernel. As the code is in the process of being upstreamed ([lkml](https://lkml.org/lkml/2015/7/22/541)), a modified kernel implementing this support must be used. In order to compile the necessary modules see the requirements section.
+
+# Target administration
+
+## Add target
 
 After the modified kernel is booted and either NVMe module or null_blk module is used, use the following command to initialize a target (FTL) on top of a open-channel compatible device.
 
-    echo "rrpc mytarget 0:0" > /sys/block/[nvmeXnY|nullbX]/lightnvm/configure
+    echo "a nvme0n1 test rrpc 0:0" > /sys/modules/lnvm/parameters/configure_debug
 
-rrpc is the target type, and is the default FTL in the kernel. Unless you're implementing your own target, use this. 
+The parameters is as following:
 
-mytarget is the /dev/mytarget that is being exported. 
-
-0:0 is start channel : end channel. This is a range of how many channels of the attached open-channel SSD device that should be allocated to the target. 
+1.  a -> Adds a target to a backend device
+2.  nvme0n1 -> Backend device (use cat /sys/modules/lnvm/parameters/configure_debug to see available devices).
+3.  test -> Name of target to be exposed at /dev/test.
+4.  rrpc -> Name of the target engine. Our case rrpc.
+5.  0:0 is start channel : end channel. This is a range of how many channels of the attached open-channel SSD device that should be allocated to the target. 
 
 After successfully registering the target. You may issue reads and writes to /dev/mytarget.
+
+## Delete target
+
+    echo "d test" > /sys/modules/lnvm/parameters/configure_debug
+
+deletes the configured "test" target.
+
+## List block information on backend device
+
+    echo "s nvme0n1" > /sys/modules/lnvm/parameters/configure_debug
+
+List's the internal information of a target. 
 
 # Initialize using null_blk driver
 Instantiate the module with the following parameters
@@ -39,15 +60,9 @@ That will instantiate the LightNVM driver with a 4GB SSD, with a single channel.
 
 where the output should be similar to
 
-    [    0.359255] nvm: pools: 1
-    [    0.359773] nvm: blocks: 512
-    [    0.360364] nvm: pages per block: 256
-    [    0.361037] nvm: append points: 1
-    [    0.361663] nvm: append points per pool: 1
-    [    0.362423] nvm: timings: 25/500/1500
-    [    0.363081] nvm: target sector size=4096
-    [    0.363779] nvm: disk flash size=4096 map size=4096
-    [    0.364665] nvm: allocated 131072 physical pages (524288 KB)
+    [    2.120740] nvm: registered nullb0 with luns: 1 blocks: 2048 sector size: 4096
+    [    2.325021] nvm: registered nvme0n1 with luns: 1 blocks: 2044 sector size: 4096
+    [  188.228560] nvm: rrpc initialized with 1 luns and 261632 pages.
 
 # Instantiate NVMe driver using QEMU
 

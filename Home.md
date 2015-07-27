@@ -25,12 +25,12 @@ Open-Channel SSDs require support in the kernel. As the code is in the process o
 
 After the modified kernel is booted and either NVMe module or null_blk module is used, use the following command to initialize a target (FTL) on top of a open-channel compatible device.
 
-    echo "a nvme0n1 test rrpc 0:0" > /sys/modules/lnvm/parameters/configure_debug
+    echo "a nvme0n1 test rrpc 0:0" > /sys/module/lnvm/parameters/configure_debug
 
 The parameters is as following:
 
 1.  a -> Adds a target to a backend device
-2.  nvme0n1 -> Backend device (use cat /sys/modules/lnvm/parameters/configure_debug to see available devices).
+2.  nvme0n1 -> Backend device (use cat /sys/module/lnvm/parameters/configure_debug to see available devices).
 3.  test -> Name of target to be exposed at /dev/test.
 4.  rrpc -> Name of the target engine. Our case rrpc.
 5.  0:0 is start channel : end channel. This is a range of how many channels of the attached open-channel SSD device that should be allocated to the target. 
@@ -39,13 +39,13 @@ After successfully registering the target. You may issue reads and writes to /de
 
 ## Delete target
 
-    echo "d test" > /sys/modules/lnvm/parameters/configure_debug
+    echo "d test" > /sys/module/lnvm/parameters/configure_debug
 
 deletes the configured "test" target.
 
 ## List block information on backend device
 
-    echo "s nvme0n1" > /sys/modules/lnvm/parameters/configure_debug
+    echo "s nvme0n1" > /sys/module/lnvm/parameters/configure_debug
 
 List's the internal information of a target. 
 

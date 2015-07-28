@@ -10,8 +10,8 @@ Configure it to at least include
     CONFIG_NVM_RRPC=y
     # Hybrid block manager support (required)
     CONFIG_NVM_BM_HB=y
-    # For null_blk support
-    CONFIG_BLK_DEV_NULL_BLK=m
+    # For null_nvm support
+    CONFIG_NVM_NULL_NVM=m
     # For NVMe support
     CONFIG_BLK_DEV_NVME=m
 
@@ -60,7 +60,7 @@ That will instantiate the LightNVM driver with a 4GB SSD, with a single channel.
 
 where the output should be similar to
 
-    [    2.120740] nvm: registered nullb0 with luns: 1 blocks: 2048 sector size: 4096
+    [    2.120740] nvm: registered nulln0 with luns: 1 blocks: 2048 sector size: 4096
     [    2.325021] nvm: registered nvme0n1 with luns: 1 blocks: 2044 sector size: 4096
     [  188.228560] nvm: rrpc initialized with 1 luns and 261632 pages.
 
